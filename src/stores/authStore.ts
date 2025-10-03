@@ -33,10 +33,7 @@ export const useAuthStore = defineStore('auth', () => {
     errorMessage.value = ""
     try{
       const response = await authService.getUser();
-      token.value = response.data.token
-      user.value = response.data.user
-      isAuthenticated.value = true
-      localStorage.setItem('authToken', response.data.token)
+      user.value = response.data;
       return {success: true, data: response.data}
     }
     catch(error){
@@ -44,6 +41,7 @@ export const useAuthStore = defineStore('auth', () => {
       return {success: false, error}
     }
   }
+
   async function logout(){
     await authService.logout();
     token.value = null
